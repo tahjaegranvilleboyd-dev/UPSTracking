@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>UPS Tracking</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f4f4f4;
+      margin: 0;
+      padding: 0;
+    }
+    .header {
+      background-color: #351c15;
+      color: #fff;
+      padding: 20px;
+      text-align: center;
+    }
+    .container {
+      max-width: 600px;
+      margin: 40px auto;
+      background-color: #fff;
+      border-radius: 8px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+      padding: 30px;
+    }
+    h1 {
+      color: #ffb500;
+      font-size: 24px;
+      margin-bottom: 20px;
+      text-align: center;
+    }
+    .tracking-number {
+      background-color: #f0f0f0;
+      padding: 10px;
+      border-radius: 5px;
+      font-family: monospace;
+      display: inline-block;
+      margin: 10px 0 30px 0;
+      text-align: center;
+    }
+    .timeline {
+      position: relative;
+      margin-left: 20px;
+      padding-left: 20px;
+      border-left: 3px solid #007700;
+    }
+    .event {
+      margin-bottom: 30px;
+      position: relative;
+      opacity: 0;
+      transition: opacity 1s ease-in-out;
+    }
+    .event.active {
+      opacity: 1;
+    }
+    .event::before {
+      content: '';
+      position: absolute;
+      left: -12px;
+      top: 0;
+      width: 20px;
+      height: 20px;
+      background-color: #007700;
+      border-radius: 50%;
+      border: 3px solid #fff;
+      box-shadow: 0 0 3px rgba(0,0,0,0.2);
+      transition: background-color 1s ease-in-out;
+    }
+    .event.active::before {
+      background-color: #ffb500;
+    }
+    .event-time {
+      font-size: 14px;
+      color: #555;
+      margin-bottom: 5px;
+    }
+    .event-status {
+      font-weight: bold;
+      color: #007700;
+      font-size: 16px;
+      transition: color 1s ease-in-out;
+    }
+    .event.active .event-status {
+      color: #ffb500;
+    }
+    .footer {
+      text-align: center;
+      margin-top: 40px;
+      font-size: 14px;
+      color: #888;
+    }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <h2>UPS Tracking</h2>
+  </div>
+  <div class="container">
+    <h1>Tracking Timeline</h1>
+    <div class="tracking-number">1Z999BB10234567895</div>
+    
+    <div class="timeline" id="timeline">
+      <div class="event">
+        <div class="event-time">Aug 23, 2025 – 09:00 PM</div>
+        <div class="event-status">Label Created</div>
+      </div>
+      <div class="event">
+        <div class="event-time">Aug 24, 2025 – 06:00 AM</div>
+        <div class="event-status">Package Received</div>
+      </div>
+      <div class="event">
+        <div class="event-time">Aug 24, 2025 – 12:30 AM</div>
+        <div class="event-status">Shipped Out</div>
+      </div>
+    </div>
+  </div>
+  <div class="footer">
+    &copy; 2025 UPS. For testing purposes only.
+  </div>
+
+  <script>
+    const events = document.querySelectorAll('.event');
+
+    function animateTimeline() {
+      let index = 0;
+
+      function showNext() {
+        if (index > 0) {
+          events[index - 1].classList.remove('active');
+        }
+        if (index < events.length) {
+          events[index].classList.add('active');
+          index++;
+          setTimeout(showNext, 3000);
+        } else {
+          setTimeout(() => {
+            events.forEach(event => event.classList.remove('active'));
+            index = 0;
+            showNext();
+          }, 3000);
+        }
+      }
+
+      showNext();
+    }
+
+    window.onload = animateTimeline;
+  </script>
+</body>
+</html>
